@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ticket-booking-system" default="help" basedir=".">
+  <property name="src" value="src/main/java"/>
+  <property name="out" value="build/classes"/>
+  <property name="main" value="com.softwaretechnik.App"/>
+
+  <target name="help">
+    <echo>Targets: clean, get, compile, run, jar, doc, test</echo>
+  </target>
+
+  <target name="clean">
+    <delete dir="${out}"/>
+    <delete dir="build/javadoc"/>
+    <delete file="build/app.jar"/>
+  </target>
+
+  <target name="get">
+    <echo>keine externen dependencies</echo>
+  </target>
+
+  <target name="compile" depends="get">
+    <mkdir dir="${out}"/>
+    <javac srcdir="${src}" destdir="${out}"/>
+  </target>
+
+  <target name="run" depends="compile">
+    <java classname="${main}" fork="true">
+      <classpath>
+        <pathelement location="${out}"/>
+      </classpath>
+    </java>
+  </target>
+
+  <target name="jar" depends="compile">
+    <mkdir dir="build"/>
+    <jar destfile="build/app.jar" basedir="${out}">
+      <manifest>
+        <attribute name="Main-Class" value="${main}"/>
+      </manifest>
+    </jar>
+  </target>
+
+  <target name="doc">
+    <mkdir dir="build/javadoc"/>
+    <javadoc destdir="build/javadoc">
+      <fileset dir="${src}">
+        <include name="**/*.java"/>
+      </fileset>
+    </javadoc>
+  </target>
+
+  <target name="test">
+    <echo>tests ausgelassen</echo>
+  </target>
+</project>
